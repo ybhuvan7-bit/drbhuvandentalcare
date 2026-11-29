@@ -8,7 +8,6 @@ import {
 } from "lucide-react";
 import GoogleReviews from "./components/GoogleReviews";
 import Image from "next/image";
-import Navbar from "./components/Navbar";
 import AppointmentForm from "./components/AppointmentForm";
 
 
@@ -51,7 +50,7 @@ export default function Home() {
 
   return (
     <main className="bg-white min-h-screen">
-      <Navbar />
+     
 
       {/* HERO */}
 
