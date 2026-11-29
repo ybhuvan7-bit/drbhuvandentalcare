@@ -75,27 +75,18 @@ export default function Home() {
           <div className="max-w-4xl space-y-6 pb-10 sm:pb-14 lg:pb-16">
 
             <span className="inline-flex items-center bg-orange-600 text-white px-4 py-2 rounded-full font-semibold text-sm md:text-base whitespace-nowrap">
-              ⭐ 4.9 Google Rating • 139+ Reviews
+              ⭐ 4.9 Google Rating • 140+ Reviews
             </span>
 
-           <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold leading-[1.08] text-white mt-1">
-  Best Dental Clinic
+          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold leading-[1.08] text-white mt-1">
+  Trusted Dental Clinic
   <br />
-
   <span className="text-orange-500">
     in Ameerpet,
   </span>
-
   <br />
-
   Hyderabad
 </h1>
-
-            <p className="mt-8 text-xl text-gray-200 leading-9 max-w-lg">
-Experience world-class dental care with advanced Dental Implants,
-Laser Dentistry, Cosmetic Dentistry, Root Canal Treatment and Gum Care
-by Dr. Bhuvanesh Yanamala (MDS Periodontics).
-</p>
             <div className="mt-10 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
 
 <a
