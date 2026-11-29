@@ -358,59 +358,117 @@ export default function DentalImplantsHyderabadBlog() {
 
             <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_.9fr]">
 
-              {/* LEFT */}
+            
+{/* LEFT */}
 
-              <div>
+<div>
 
-                <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/20 bg-orange-500/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.22em] text-orange-300">
-                  <Sparkles size={13} />
-                  Dental Implant Guide
-                </div>
+  <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/20 bg-orange-500/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.22em] text-orange-300">
+    <Sparkles size={13} />
+    Dental Implant Guide
+  </div>
 
-                <h1 className="mt-6 max-w-4xl text-4xl font-black leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
+  <h1 className="mt-6 max-w-4xl text-4xl font-black leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
+    Dental Implants in Hyderabad:
+    <span className="block text-orange-500">
+      Cost, Types, Procedure & Recovery
+    </span>
+  </h1>
 
-                  Dental Implants in Hyderabad:
-                  <span className="block text-orange-500">
-                    Cost, Types, Procedure & Recovery
-                  </span>
+  <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+    Missing one or more teeth? Learn how dental implants work,
+    who may benefit from them, what the treatment involves and
+    which factors influence implant treatment cost.
+  </p>
 
-                </h1>
+  {/* ARTICLE DETAILS */}
 
-                <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-                  Missing one or more teeth? Learn how dental implants work,
-                  who may benefit from them, what the treatment involves and
-                  which factors influence implant treatment cost.
-                </p>
+  <div className="mt-8 flex flex-wrap items-center gap-4 text-xs font-bold text-slate-400">
 
-                <div className="mt-8 flex flex-wrap items-center gap-4 text-xs font-bold text-slate-400">
+    <span className="inline-flex items-center gap-2">
+      <Clock3 size={15} className="text-orange-400" />
+      10 min read
+    </span>
 
-                  <span className="inline-flex items-center gap-2">
-                    <Clock3
-                      size={15}
-                      className="text-orange-400"
-                    />
-                    10 min read
-                  </span>
+    <span className="inline-flex items-center gap-2">
+      <ShieldCheck size={15} className="text-orange-400" />
+      Patient-friendly guide
+    </span>
 
-                  <span className="inline-flex items-center gap-2">
-                    <ShieldCheck
-                      size={15}
-                      className="text-orange-400"
-                    />
-                    Patient-friendly guide
-                  </span>
+    <span className="inline-flex items-center gap-2">
+      <MapPin size={15} className="text-orange-400" />
+      Hyderabad
+    </span>
 
-                  <span className="inline-flex items-center gap-2">
-                    <MapPin
-                      size={15}
-                      className="text-orange-400"
-                    />
-                    Hyderabad
-                  </span>
+  </div>
 
-                </div>
+  {/* AUTHOR PROFILE */}
 
-              </div>
+  <div className="mt-8 flex items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.05] p-4">
+
+    <div className="h-[60px] w-[60px] shrink-0 overflow-hidden rounded-2xl border-2 border-orange-400 p-0.5">
+      <img
+        src="/doctor.webp"
+        alt="Dr. Bhuvanesh Yanamala"
+        className="h-full w-full rounded-xl object-cover object-top"
+      />
+    </div>
+
+    <div className="min-w-0 space-y-1.5">
+
+      <p className="text-[9px] font-black uppercase tracking-[0.2em] text-orange-400">
+        Article Author
+      </p>
+
+      <p className="text-sm font-black text-white sm:text-base">
+        Dr. Bhuvanesh Yanamala
+      </p>
+
+      <p className="text-xs leading-5 text-slate-400">
+        MDS Periodontics | Implantologist
+      </p>
+
+    </div>
+
+  </div>
+
+  {/* CONTACT BUTTONS */}
+
+  <div className="mt-5 flex flex-wrap gap-3">
+
+    <a
+      href="https://wa.me/918074528763?text=Hello%20Doctor%2C%20I%20would%20like%20to%20know%20about%20dental%20implant%20treatment."
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-3.5 text-sm font-black text-white shadow-lg shadow-orange-500/20 transition duration-300 hover:-translate-y-1 hover:bg-orange-400"
+    >
+      <MessageCircle size={17} />
+      Message Us
+    </a>
+
+    <a
+      href="tel:+918074528763"
+      className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3.5 text-sm font-black text-white transition duration-300 hover:-translate-y-1 hover:border-orange-400 hover:bg-white/10"
+    >
+      <Phone size={17} />
+      Call Clinic
+    </a>
+
+    <a
+      href="https://www.google.com/maps/search/?api=1&query=Dr+Bhuvan%27s+Dental+Laser+%26+Implant+Centre%2C+Ganapathi+Complex%2C+Navodaya+Colony+Road%2C+Sri+Krishna+Nagar%2C+Hyderabad%2C+Telangana+500073"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center justify-center gap-2 rounded-xl border border-orange-400/30 bg-orange-500/10 px-5 py-3.5 text-sm font-black text-orange-300 transition duration-300 hover:-translate-y-1 hover:bg-orange-500/20"
+    >
+      <MapPin size={17} />
+      Get Directions
+    </a>
+
+  </div>
+
+</div>
+
+              
 
               {/* PREMIUM HERO CARD */}
 
@@ -609,6 +667,87 @@ export default function DentalImplantsHyderabadBlog() {
           {/* =====================================================
               TYPES
           ====================================================== */}
+
+
+{/* =====================================================
+    DENTAL IMPLANT CONSULTATION
+====================================================== */}
+
+<section className="mt-16 rounded-[2rem] border border-orange-100 bg-orange-50 p-7 sm:p-9">
+
+  <p className="text-xs font-black uppercase tracking-[0.2em] text-orange-600">
+    Before Starting Implant Treatment
+  </p>
+
+  <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
+    What Happens During a Dental Implant Consultation?
+  </h2>
+
+  <p className="mt-5 text-lg leading-9 text-slate-700">
+    A dental implant consultation helps determine whether implant
+    treatment is suitable for you. It involves evaluating your oral
+    health, understanding your expectations and planning an
+    appropriate tooth-replacement solution.
+  </p>
+
+  <div className="mt-8 space-y-5">
+
+    {[
+      {
+        number: "01",
+        title: "Medical & Dental History",
+        text: "Your medical history, medications, previous dental treatments and expectations are reviewed."
+      },
+      {
+        number: "02",
+        title: "Clinical Examination",
+        text: "The missing tooth site, surrounding teeth, gums, bite and available space are evaluated."
+      },
+      {
+        number: "03",
+        title: "Bone & Gum Assessment",
+        text: "Bone availability and periodontal health are assessed. Existing gum disease or infection may need attention before implant treatment."
+      },
+      {
+        number: "04",
+        title: "Imaging & Digital Planning",
+        text: "Dental radiographs or CBCT imaging may be recommended when clinically indicated to evaluate the implant site and relevant anatomical structures."
+      },
+      {
+        number: "05",
+        title: "Treatment Options & Cost Discussion",
+        text: "Your dentist discusses suitable treatment options, possible additional procedures, expected timeline, limitations and an individualised cost estimate."
+      }
+    ].map((item) => (
+      <div key={item.number} className="flex gap-4 rounded-2xl border border-orange-100 bg-white p-5">
+
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-500 text-sm font-black text-white">
+          {item.number}
+        </div>
+
+        <div>
+          <h3 className="text-lg font-black text-slate-900">
+            {item.title}
+          </h3>
+
+          <p className="mt-2 leading-7 text-slate-600">
+            {item.text}
+          </p>
+        </div>
+
+      </div>
+    ))}
+
+  </div>
+
+  <p className="mt-7 text-sm leading-7 text-slate-600">
+    Every patient has different clinical requirements. The final
+    treatment plan is based on individual examination and diagnostic
+    findings.
+  </p>
+
+</section>
+
 
           <section className="mt-16">
 
@@ -1007,14 +1146,16 @@ export default function DentalImplantsHyderabadBlog() {
               Dental Implants in Yousufguda & Ameerpet
             </h2>
 
-            <p className="mt-5 text-lg leading-9 text-slate-700">
-              If you are searching for{" "}
-              <strong>dental implants in Yousufguda</strong>,
-              dental implants in Ameerpet or an implant dentist near
-              Srinagar Colony, Dr. Bhuvan&apos;s Dental Laser & Implant Centre
-              is located at Ganapati Complex, Navodaya Colony Road,
-              Yousufguda, Hyderabad.
-            </p>
+           
+<p className="mt-5 text-lg leading-9 text-slate-700">
+  If you are searching for{" "}
+  <strong>dental implants in Yousufguda</strong>,
+  dental implants in Ameerpet or an implant dentist near
+  Srinagar Colony, Dr. Bhuvan&apos;s Dental Laser & Implant Centre
+  is located inside Ganapathi Complex, Navodaya Colony Road,
+  Sri Krishna Nagar, Hyderabad, Telangana 500073.
+</p>
+
 
             <div className="mt-7 flex flex-wrap gap-2">
 

@@ -75,20 +75,37 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-5 py-4">
           <div className="flex items-center justify-between">
 
-            {/* Logo */}
-            <a href="/" onClick={closeMenu} className="shrink-0">
-              <h1
-                className={`text-xl md:text-2xl font-bold transition-colors duration-300 ${logoStyle}`}
-              >
-                🦷 Dr. Bhuvan's
-              </h1>
+          
 
-              <p
-                className={`text-[10px] md:text-xs transition-colors duration-300 ${subtitleStyle}`}
-              >
-                Dental Laser & Implant Centre
-              </p>
-            </a>
+
+{/* Logo */}
+<a href="/" onClick={closeMenu} className="flex shrink-0 items-center gap-3">
+
+  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-white p-1 shadow-md">
+   <img
+  src="/logo.png"
+  alt="Dr. Bhuvan's Dental Laser & Implant Centre"
+  className="h-full w-full object-contain mix-blend-multiply"
+/>
+  </div>
+
+  <div>
+    <h1
+      className={`text-xl md:text-2xl font-bold transition-colors duration-300 ${logoStyle}`}
+    >
+      Dr. Bhuvan's
+    </h1>
+
+    <p
+      className={`text-[10px] md:text-xs transition-colors duration-300 ${subtitleStyle}`}
+    >
+      Dental Laser & Implant Centre
+    </p>
+  </div>
+
+</a>
+
+
 
             {/* Desktop Navigation */}
             <ul
