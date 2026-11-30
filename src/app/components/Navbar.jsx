@@ -10,15 +10,19 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const pathname = usePathname();
+  const isHomePage = pathname === "/";
 
-  // Scroll detection
+  // Detect scroll position
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
     };
 
     handleScroll();
-    window.addEventListener("scroll", handleScroll);
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -41,20 +45,21 @@ export default function Navbar() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  // Premium navbar design
-  const navbarStyle = scrolled
-    ? "bg-[#FFFCF7]/95 backdrop-blur-xl shadow-lg border-b border-[#EDE5DA]"
-    : "bg-[#FFFCF7]/95 backdrop-blur-md shadow-sm border-b border-[#EDE5DA]";
+  // Navbar background
+  const transparentHome = isHomePage && !scrolled && !menuOpen;
 
-  const textStyle = "text-gray-800";
-  const logoStyle = "text-orange-700";
-  const subtitleStyle = "text-gray-600";
-  const iconStyle = "text-gray-900";
+  const navbarStyle = transparentHome
+    ? "bg-transparent border-transparent shadow-none"
+    : "bg-[#FFFCF7]/95 backdrop-blur-xl shadow-lg border-b border-[#EDE5DA]";
+
+  const textStyle = transparentHome ? "text-white" : "text-gray-800";
+  const logoStyle = transparentHome ? "text-white" : "text-orange-700";
+  const subtitleStyle = transparentHome ? "text-white/90" : "text-gray-600";
+  const iconStyle = transparentHome ? "text-white" : "text-gray-900";
 
   return (
     <>
       {/* MAIN NAVBAR */}
-
       <nav
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-in-out ${navbarStyle}`}
       >
@@ -62,7 +67,6 @@ export default function Navbar() {
           <div className="flex items-center justify-between">
 
             {/* LOGO */}
-
             <a
               href="/"
               onClick={closeMenu}
@@ -77,84 +81,28 @@ export default function Navbar() {
               </div>
 
               <div>
-                <h1
-                  className={`text-xl md:text-2xl font-bold transition-colors duration-300 ${logoStyle}`}
-                >
+                <h1 className={`text-xl md:text-2xl font-bold transition-colors duration-300 ${logoStyle}`}>
                   Dr. Bhuvan's
                 </h1>
 
-                <p
-                  className={`text-[10px] md:text-xs transition-colors duration-300 ${subtitleStyle}`}
-                >
+                <p className={`text-[10px] md:text-xs transition-colors duration-300 ${subtitleStyle}`}>
                   Dental Laser & Implant Centre
                 </p>
               </div>
             </a>
 
             {/* DESKTOP NAVIGATION */}
-
-            <ul
-              className={`hidden lg:flex gap-8 font-semibold transition-colors duration-300 ${textStyle}`}
-            >
-              <li>
-                <a
-                  href="/#home"
-                  className="hover:text-orange-600 transition"
-                >
-                  Home
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="/about"
-                  className="font-bold hover:text-orange-600 transition"
-                >
-                  About
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="/#services"
-                  className="hover:text-orange-600 transition"
-                >
-                  Services
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="/#gallery"
-                  className="hover:text-orange-600 transition"
-                >
-                  Gallery
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="/#reviews"
-                  className="hover:text-orange-600 transition"
-                >
-                  Reviews
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="/contact-us"
-                  className="hover:text-orange-600 transition"
-                >
-                  Contact Us
-                </a>
-              </li>
+            <ul className={`hidden lg:flex gap-8 font-semibold transition-colors duration-300 ${textStyle}`}>
+              <li><a href="/#home" className="hover:text-orange-500 transition">Home</a></li>
+              <li><a href="/about" className="font-bold hover:text-orange-500 transition">About</a></li>
+              <li><a href="/#services" className="hover:text-orange-500 transition">Services</a></li>
+              <li><a href="/#gallery" className="hover:text-orange-500 transition">Gallery</a></li>
+              <li><a href="/#reviews" className="hover:text-orange-500 transition">Reviews</a></li>
+              <li><a href="/contact-us" className="hover:text-orange-500 transition">Contact Us</a></li>
             </ul>
 
             {/* DESKTOP BUTTONS */}
-
             <div className="hidden lg:flex items-center gap-3">
-
               <a
                 href="/#appointment"
                 className="bg-orange-600 hover:bg-orange-700 text-white px-5 py-3 rounded-full font-semibold transition duration-300"
@@ -170,17 +118,15 @@ export default function Navbar() {
               >
                 ⭐ Reviews
               </a>
-
             </div>
 
             {/* MOBILE MENU BUTTON */}
-
             <button
               type="button"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(!menuOpen)}
-              className="lg:hidden p-2 rounded-lg transition hover:bg-orange-50"
+              className="lg:hidden p-2 rounded-lg transition hover:bg-orange-50/20"
             >
               {menuOpen ? (
                 <X size={30} className={iconStyle} />
@@ -194,70 +140,28 @@ export default function Navbar() {
       </nav>
 
       {/* MOBILE MENU OVERLAY */}
-
       {menuOpen && (
         <div className="fixed inset-0 z-[60] lg:hidden">
-
-          {/* BACKDROP */}
 
           <div
             className="absolute inset-0 bg-black/50"
             onClick={closeMenu}
           />
 
-          {/* MENU PANEL */}
-
           <div className="absolute top-20 left-4 right-4 bg-[#FFFCF7] rounded-2xl border border-[#EDE5DA] shadow-2xl p-6">
-
             <div className="space-y-5">
 
-              <a
-                href="/#home"
-                onClick={closeMenu}
-                className="block text-gray-800 font-medium hover:text-orange-600 transition"
-              >
-                Home
-              </a>
+              <a href="/#home" onClick={closeMenu} className="block text-gray-800 font-medium hover:text-orange-600 transition">Home</a>
 
-              <a
-                href="/about"
-                onClick={closeMenu}
-                className="block text-gray-800 font-bold hover:text-orange-600 transition"
-              >
-                About
-              </a>
+              <a href="/about" onClick={closeMenu} className="block text-gray-800 font-bold hover:text-orange-600 transition">About</a>
 
-              <a
-                href="/#services"
-                onClick={closeMenu}
-                className="block text-gray-800 font-medium hover:text-orange-600 transition"
-              >
-                Services
-              </a>
+              <a href="/#services" onClick={closeMenu} className="block text-gray-800 font-medium hover:text-orange-600 transition">Services</a>
 
-              <a
-                href="/#gallery"
-                onClick={closeMenu}
-                className="block text-gray-800 font-medium hover:text-orange-600 transition"
-              >
-                Gallery
-              </a>
+              <a href="/#gallery" onClick={closeMenu} className="block text-gray-800 font-medium hover:text-orange-600 transition">Gallery</a>
 
-              <a
-                href="/#reviews"
-                onClick={closeMenu}
-                className="block text-gray-800 font-medium hover:text-orange-600 transition"
-              >
-                Reviews
-              </a>
+              <a href="/#reviews" onClick={closeMenu} className="block text-gray-800 font-medium hover:text-orange-600 transition">Reviews</a>
 
-              <a
-                href="/contact-us"
-                onClick={closeMenu}
-                className="block text-orange-700 font-semibold"
-              >
-                Contact Us
-              </a>
+              <a href="/contact-us" onClick={closeMenu} className="block text-orange-700 font-semibold">Contact Us</a>
 
               <hr className="border-[#EDE5DA]" />
 
