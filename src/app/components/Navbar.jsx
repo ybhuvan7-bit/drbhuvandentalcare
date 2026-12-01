@@ -119,11 +119,12 @@ export default function Navbar() {
               </div>
 
               <div>
-                <h1
+                {/* Changed H1 to DIV to avoid multiple H1 tags */}
+                <div
                   className={`text-xl md:text-2xl font-bold transition-colors duration-300 ${logoStyle}`}
                 >
                   Dr. Bhuvan's
-                </h1>
+                </div>
 
                 <p
                   className={`text-[10px] md:text-xs transition-colors duration-300 ${subtitleStyle}`}

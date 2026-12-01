@@ -32,11 +32,11 @@ const faqs = [
 ];
 
 export const metadata = {
-  title: "Dental Implants in Hyderabad | Implantologist Dr. Bhuvan",
+ title: "Dental Implants Hyderabad | Dr. Bhuvan",
   description: "Explore dental implant treatment in Hyderabad with Dr. Bhuvanesh Yanamala, MDS Periodontics. Consultation for single, multiple and full-mouth implants at Navodaya Colony, near Ameerpet and Yousufguda.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Dental Implants in Hyderabad | Dr. Bhuvan's Dental",
+   title: "Dental Implants Hyderabad | Dr. Bhuvan",
     description: "Dental implant consultation, guided implant surgery, bone grafting and sinus lift assessment at Navodaya Colony, Hyderabad.",
     url: PAGE_URL,
     siteName: clinic.name,
