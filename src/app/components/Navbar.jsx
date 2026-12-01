@@ -10,12 +10,23 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const pathname = usePathname();
-  const isHomePage = pathname === "/";
 
-  // Detect scroll position
+  // Detect scrolling on desktop and mobile
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+    const handleScroll = (event) => {
+      const target = event?.target;
+
+      const elementScroll =
+        target instanceof Element ? target.scrollTop : 0;
+
+      const currentScroll = Math.max(
+        window.scrollY || 0,
+        document.documentElement.scrollTop || 0,
+        document.body.scrollTop || 0,
+        elementScroll
+      );
+
+      setScrolled(currentScroll > 50);
     };
 
     handleScroll();
@@ -24,44 +35,71 @@ export default function Navbar() {
       passive: true,
     });
 
+    // Capture scroll events from nested scrolling elements too
+    document.addEventListener("scroll", handleScroll, {
+      passive: true,
+      capture: true,
+    });
+
     return () => {
       window.removeEventListener("scroll", handleScroll);
+
+      document.removeEventListener(
+        "scroll",
+        handleScroll,
+        true
+      );
     };
   }, []);
 
-  // Close mobile menu after navigation
+  // Close menu after navigation
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
 
-  // Prevent background scrolling when mobile menu is open
+  // Prevent background scrolling while menu is open
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    const previousOverflow = document.body.style.overflow;
+
+    if (menuOpen) {
+      document.body.style.overflow = "hidden";
+    }
 
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
 
-  // Navbar background
-  const transparentHome = isHomePage && !scrolled && !menuOpen;
+  const transparentNavbar = !scrolled && !menuOpen;
 
-  const navbarStyle = transparentHome
+  // Navbar background
+  const navbarStyle = transparentNavbar
     ? "bg-transparent border-transparent shadow-none"
     : "bg-[#FFFCF7]/95 backdrop-blur-xl shadow-lg border-b border-[#EDE5DA]";
 
-  const textStyle = transparentHome ? "text-white" : "text-gray-800";
-  const logoStyle = transparentHome ? "text-white" : "text-orange-700";
-  const subtitleStyle = transparentHome ? "text-white/90" : "text-gray-600";
-  const iconStyle = transparentHome ? "text-white" : "text-gray-900";
+  const textStyle = transparentNavbar
+    ? "text-white"
+    : "text-gray-800";
+
+  const logoStyle = transparentNavbar
+    ? "text-white"
+    : "text-orange-700";
+
+  const subtitleStyle = transparentNavbar
+    ? "text-white/90"
+    : "text-gray-600";
+
+  const iconStyle = transparentNavbar
+    ? "text-white"
+    : "text-gray-900";
 
   return (
     <>
       {/* MAIN NAVBAR */}
       <nav
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-in-out ${navbarStyle}`}
+        className={`fixed top-0 left-0 w-full z-[70] transition-all duration-300 ease-in-out ${navbarStyle}`}
       >
         <div className="max-w-7xl mx-auto px-5 py-3">
           <div className="flex items-center justify-between">
@@ -81,24 +119,62 @@ export default function Navbar() {
               </div>
 
               <div>
-                <h1 className={`text-xl md:text-2xl font-bold transition-colors duration-300 ${logoStyle}`}>
+                <h1
+                  className={`text-xl md:text-2xl font-bold transition-colors duration-300 ${logoStyle}`}
+                >
                   Dr. Bhuvan's
                 </h1>
 
-                <p className={`text-[10px] md:text-xs transition-colors duration-300 ${subtitleStyle}`}>
+                <p
+                  className={`text-[10px] md:text-xs transition-colors duration-300 ${subtitleStyle}`}
+                >
                   Dental Laser & Implant Centre
                 </p>
               </div>
             </a>
 
             {/* DESKTOP NAVIGATION */}
-            <ul className={`hidden lg:flex gap-8 font-semibold transition-colors duration-300 ${textStyle}`}>
-              <li><a href="/#home" className="hover:text-orange-500 transition">Home</a></li>
-              <li><a href="/about" className="font-bold hover:text-orange-500 transition">About</a></li>
-              <li><a href="/#services" className="hover:text-orange-500 transition">Services</a></li>
-              <li><a href="/#gallery" className="hover:text-orange-500 transition">Gallery</a></li>
-              <li><a href="/#reviews" className="hover:text-orange-500 transition">Reviews</a></li>
-              <li><a href="/contact-us" className="hover:text-orange-500 transition">Contact Us</a></li>
+            <ul
+              className={`hidden lg:flex gap-8 font-semibold transition-colors duration-300 ${textStyle}`}
+            >
+              <li>
+                <a href="/#home" className="hover:text-orange-500 transition">
+                  Home
+                </a>
+              </li>
+
+              <li>
+                <a
+                  href="/about"
+                  className="font-bold hover:text-orange-500 transition"
+                >
+                  About
+                </a>
+              </li>
+
+              <li>
+                <a href="/#services" className="hover:text-orange-500 transition">
+                  Services
+                </a>
+              </li>
+
+              <li>
+                <a href="/#gallery" className="hover:text-orange-500 transition">
+                  Gallery
+                </a>
+              </li>
+
+              <li>
+                <a href="/#reviews" className="hover:text-orange-500 transition">
+                  Reviews
+                </a>
+              </li>
+
+              <li>
+                <a href="/contact-us" className="hover:text-orange-500 transition">
+                  Contact Us
+                </a>
+              </li>
             </ul>
 
             {/* DESKTOP BUTTONS */}
@@ -125,8 +201,9 @@ export default function Navbar() {
               type="button"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="lg:hidden p-2 rounded-lg transition hover:bg-orange-50/20"
+              aria-controls="mobile-navigation"
+              onClick={() => setMenuOpen((previous) => !previous)}
+              className="lg:hidden relative z-[80] pointer-events-auto touch-manipulation p-3 rounded-lg transition hover:bg-orange-50/20 focus:outline-none focus:ring-2 focus:ring-orange-500"
             >
               {menuOpen ? (
                 <X size={30} className={iconStyle} />
@@ -141,27 +218,69 @@ export default function Navbar() {
 
       {/* MOBILE MENU OVERLAY */}
       {menuOpen && (
-        <div className="fixed inset-0 z-[60] lg:hidden">
-
-          <div
-            className="absolute inset-0 bg-black/50"
+        <div
+          id="mobile-navigation"
+          className="fixed inset-0 z-[60] lg:hidden"
+        >
+          {/* BACKDROP */}
+          <button
+            type="button"
+            aria-label="Close navigation menu"
             onClick={closeMenu}
+            className="absolute inset-0 w-full h-full bg-black/50 cursor-default"
           />
 
-          <div className="absolute top-20 left-4 right-4 bg-[#FFFCF7] rounded-2xl border border-[#EDE5DA] shadow-2xl p-6">
+          {/* MENU PANEL */}
+          <div className="absolute top-24 left-4 right-4 max-h-[calc(100dvh-110px)] overflow-y-auto bg-[#FFFCF7] rounded-2xl border border-[#EDE5DA] shadow-2xl p-6">
             <div className="space-y-5">
 
-              <a href="/#home" onClick={closeMenu} className="block text-gray-800 font-medium hover:text-orange-600 transition">Home</a>
+              <a
+                href="/#home"
+                onClick={closeMenu}
+                className="block text-gray-800 font-medium hover:text-orange-600 transition"
+              >
+                Home
+              </a>
 
-              <a href="/about" onClick={closeMenu} className="block text-gray-800 font-bold hover:text-orange-600 transition">About</a>
+              <a
+                href="/about"
+                onClick={closeMenu}
+                className="block text-gray-800 font-bold hover:text-orange-600 transition"
+              >
+                About
+              </a>
 
-              <a href="/#services" onClick={closeMenu} className="block text-gray-800 font-medium hover:text-orange-600 transition">Services</a>
+              <a
+                href="/#services"
+                onClick={closeMenu}
+                className="block text-gray-800 font-medium hover:text-orange-600 transition"
+              >
+                Services
+              </a>
 
-              <a href="/#gallery" onClick={closeMenu} className="block text-gray-800 font-medium hover:text-orange-600 transition">Gallery</a>
+              <a
+                href="/#gallery"
+                onClick={closeMenu}
+                className="block text-gray-800 font-medium hover:text-orange-600 transition"
+              >
+                Gallery
+              </a>
 
-              <a href="/#reviews" onClick={closeMenu} className="block text-gray-800 font-medium hover:text-orange-600 transition">Reviews</a>
+              <a
+                href="/#reviews"
+                onClick={closeMenu}
+                className="block text-gray-800 font-medium hover:text-orange-600 transition"
+              >
+                Reviews
+              </a>
 
-              <a href="/contact-us" onClick={closeMenu} className="block text-orange-700 font-semibold">Contact Us</a>
+              <a
+                href="/contact-us"
+                onClick={closeMenu}
+                className="block text-orange-700 font-semibold"
+              >
+                Contact Us
+              </a>
 
               <hr className="border-[#EDE5DA]" />
 
