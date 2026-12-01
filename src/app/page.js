@@ -81,7 +81,7 @@ export default function Home() {
   Trusted Dental Clinic
   <br />
   <span className="text-orange-500">
-    in Ameerpet,
+    in Yousufguda,
   </span>
   <br />
   Hyderabad
